@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Type scale transplanted from ikku-kds.com
+   Measured from https://www.ikku-kds.com/css/style.css (PC)
+   and css/style_sp.css (SP, applied at max-width: 736px).
+
+     body           16px          letter-spacing .024em   weight 500
+     h1             25px  / 20px
+     h2             21px  / 18px
+     h3             20px  / 16px
+     h4             18px  / 16px
+     .h2-title      56px  / 32px  (large English section label)
+     .h2-subtitle   30px  / 20px  (Japanese section subtitle + rule)
+     headings       line-height 1.32
+   ========================================================================== */
+
+
+h1, h2, h3, h4 {
+  line-height: 1.32;
+}
+
+h1 { font-size: 25px; }
+h2 { font-size: 21px; }
+h3 { font-size: 20px; }
+h4 { font-size: 18px; }
+
+.h2-title {
+  margin: 0 0 0.2em;
+  font-size: 56px;
+  line-height: 1.15;
+}
+
+.h2-subtitle {
+  position: relative;
+  padding: 0 0 1.2em;
+  font-size: 30px;
+  line-height: 1.32;
+}
+
+/* The short centred rule under every Japanese section subtitle. */
+.h2-subtitle::after {
+  display: block;
+  position: absolute;
+  bottom: 0.72em;
+  left: 50%;
+  width: 2.4em;
+  height: 2px;
+  border-radius: 1px;
+  content: "";
+  background: var(--color-sun-500);
+  transform: translateX(-50%);
+}
+
+.h2-subtitle.is-left::after {
+  left: 0;
+  transform: none;
+}
+
+/* Body copy sizes used through the page, matching ikku's 15/17/18/20px steps. */
+.t-sm   { font-size: 15px; }
+.t-base { font-size: 16px; }
+.t-md   { font-size: 17px; }
+.t-lg   { font-size: 18px; }
+.t-xl   { font-size: 20px; }
+.t-2xl  { font-size: 24px; }
+.t-3xl  { font-size: 30px; }
+
+@media (max-width: 736px) {
+  h1 { font-size: 20px; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 16px; }
+  h4 { font-size: 16px; }
+
+  .h2-title    { font-size: 32px; }
+  .h2-subtitle { font-size: 20px; }
+
+  .t-md   { font-size: 16px; }
+  .t-lg   { font-size: 16px; }
+  .t-xl   { font-size: 17px; }
+  .t-2xl  { font-size: 20px; }
+  .t-3xl  { font-size: 22px; }
+}
