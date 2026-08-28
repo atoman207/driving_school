@@ -1,8 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+/**
+ * Absolute base for OG/Twitter image URLs. Vercel injects the deployment host,
+ * so previews and production each resolve their own assets instead of pointing
+ * at a domain that does not serve this build. Override with NEXT_PUBLIC_SITE_URL
+ * once the real domain is attached.
+ */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tds.ac.jp"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "鳥取県東部自動車学校｜ほめてのばす。鳥取市松並町の自動車学校",
     template: "%s｜鳥取県東部自動車学校",
